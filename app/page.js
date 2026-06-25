@@ -1,164 +1,201 @@
 import Image from "next/image";
 
-const productRows = [
-  ["Grade", "20W-40"],
-  ["Blend", "4T synthetic"],
-  ["Pack", "1L bottle"],
-];
+const navItems = ["HOME", "ABOUT", "OUR PRODUCTS", ];
 
-const cards = [
+function NavLink({ label, active = false, href = "#" }) {
+  return (
+    <a
+      href={href}
+      className={[
+        "px-5 py-6 text-sm font-bold uppercase tracking-[0.08em] transition-colors",
+        active ? "bg-white text-[#115c4f]" : "text-white hover:bg-white/10",
+      ].join(" ")}
+    >
+      {label}
+    </a>
+  );
+}
+
+const productCards = [
   {
-    title: "Built to stand out",
-    text: "A darker, sharper layout with strong contrast, metallic framing, and product-led composition.",
+    title: "20W-50 Motor Oil",
+    image: "/images/Gemini_Generated_Image_1l3anc1l3anc1l3a.png",
+    details: ["Grade: 20W-50", "Best for engine protection", "Smooth daily performance"],
   },
   {
-    title: "Fast visual read",
-    text: "The logo, bottle art, and CTA hierarchy are designed so the brand is understood in a second.",
+    title: "10W-30 Motor Oil",
+    image: "/images/Gemini_Generated_Image_nty1q7nty1q7nty1.png",
+    details: ["Grade: 10W-30", "Best for engine protection", "Smooth daily performance"],
   },
   {
-    title: "Responsive by default",
-    text: "Everything collapses into a single-column flow on smaller screens without losing impact.",
+    title: "20W-40 Motor Oil",
+    image: "/images/WhatsApp Image 2026-06-13 at 10.47.07 AM.jpeg",
+    details: ["Grade: 20W-40", "Best for engine protection", "Smooth daily performance"],
   },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top,rgba(255,179,0,0.18),transparent_26%),radial-gradient(circle_at_80%_10%,rgba(59,130,246,0.22),transparent_26%),linear-gradient(180deg,#020617_0%,#050814_52%,#020617_100%)] text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[72px_72px] opacity-25 mask-[linear-gradient(to_bottom,black,transparent_88%)]" />
-
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/88 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-12">
-          <a href="#top" className="flex items-center gap-3">
-            <Image
-              src="/images/logo.svg.png"
-              alt="Fuel Lubricants logo"
-              width={320}
-              height={96}
-              priority
-              className="h-20 w-auto object-contain sm:h-28"
-            />
-          </a>
-          <a
-            href="#contact"
-            className="rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-sm font-semibold text-amber-200 transition-colors hover:bg-amber-400/20"
-          >
-            Contact
-          </a>
-        </div>
-      </header>
-
-      <section id="top" className="mx-auto grid w-full max-w-7xl gap-12 px-6 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pb-24 lg:pt-16">
-        <div className="flex flex-col justify-center">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-amber-400" />
-            New homepage direction
-          </p>
-
-          <h1 className="mt-6 max-w-2xl text-5xl font-black tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            Fuel Lubricants, reworked for a sharper first impression.
-          </h1>
-
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300 sm:text-xl">
-            This page starts fresh with a race-luxury direction: darker surfaces, brighter highlights, a stronger product spotlight, and a cleaner visual path from logo to bottle to contact.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <a
-              href="#product"
-              className="inline-flex items-center justify-center rounded-full bg-amber-400 px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] text-slate-950 transition-transform hover:-translate-y-0.5"
-            >
-              Explore product
-            </a>
-            <a
-              href="#cards"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white/10"
-            >
-              View details
-            </a>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {productRows.map(([label, value]) => (
-              <div key={label} className="rounded-4xl border border-white/10 bg-white/5 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.18)] backdrop-blur">
-                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{label}</p>
-                <p className="mt-2 text-lg font-semibold text-white">{value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative flex items-center justify-center">
-          <div className="absolute inset-0 -z-10 rounded-4xl bg-[radial-gradient(circle_at_center,rgba(255,179,0,0.28),transparent_38%),radial-gradient(circle_at_70%_20%,rgba(59,130,246,0.26),transparent_34%)] blur-3xl" />
-          <div className="w-full overflow-hidden rounded-4xl border border-white/10 bg-slate-950/70 shadow-[0_28px_90px_rgba(0,0,0,0.42)]">
-            <div className="relative aspect-4/5 w-full bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0))] p-6 sm:p-8">
+    <main className="min-h-screen bg-[#eef2ee] text-[#0c1a14]">
+      <section className="bg-[#13a28f] text-white shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-4 sm:px-8 lg:px-12">
+          <div className="flex items-center gap-6">
+            <a href="#top" className="shrink-0">
               <Image
-                src="/images/WhatsApp%20Image%202026-06-13%20at%2010.47.07%20AM.jpeg"
-                alt="Fuel Lubricants product artwork"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-contain object-center p-4 sm:p-6"
+                src="/images/logo.svg.png"
+                alt="Fuel Lubricants logo"
+                width={180}
+                height={64}
+                className="h-14 w-auto object-contain sm:h-16"
               />
+            </a>
+
+            <nav className="flex flex-wrap items-stretch justify-start">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item}
+                  label={item}
+                  active={item === "HOME"}
+                  href={item === "ABOUT" ? "#about" : item === "OUR PRODUCTS" ? "#products" : "#"}
+                />
+              ))}
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-[#eef2ee]">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-30"
+          style={{ backgroundImage: "url('/images/WhatsApp%20Image%202026-06-25%20at%2012.44.24.jpeg')" }}
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_15%,rgba(19,162,143,0.04),transparent_28%),radial-gradient(circle_at_20%_60%,rgba(19,162,143,0.03),transparent_22%),radial-gradient(circle_at_80%_60%,rgba(17,92,79,0.02),transparent_20%)]" />
+
+        <div className="relative mx-auto min-h-144 max-w-7xl px-6 py-16 sm:px-8 lg:px-12">
+          <div className="flex min-h-96 items-center justify-start">
+            <div className="max-w-3xl rounded-2xl bg-white/70 px-6 py-10 backdrop-blur-sm sm:px-10 sm:py-12">
+              <p className="text-5xl font-black tracking-tight text-black sm:text-6xl lg:text-7xl">FUEL LUBRICANTS</p>
+              <p className="mt-2 text-2xl font-medium tracking-[0.24em] text-black sm:text-3xl">By Rupali Enterprise</p>
+
+              <div className="mt-8 flex items-center gap-2">
+                <span className="h-3 w-3 rounded-full bg-white shadow-[0_0_0_2px_rgba(255,255,255,0.8)]" />
+                <span className="h-3 w-3 rounded-full bg-white/70" />
+                <span className="h-3 w-3 rounded-full bg-[#f4c20d]" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="cards" className="mx-auto w-full max-w-7xl px-6 pb-16 sm:px-8 lg:px-12 lg:pb-24">
+      <section id="about" className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-8 lg:px-12">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-3xl bg-white p-8 shadow-[0_18px_60px_rgba(0,0,0,0.08)] sm:p-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[#115c4f]">About Fuel Lubricants</p>
+            <h2 className="mt-3 text-3xl font-black text-[#0c1a14] sm:text-4xl">How we make our premiumness</h2>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
+              We focus on quality ingredients, consistent blending, and product presentation that makes every lubricant feel reliable and premium.
+            </p>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <div className="rounded-2xl bg-[#eef8f5] p-5">
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#115c4f]">Quality</p>
+                <p className="mt-2 text-base leading-7 text-slate-700">Carefully selected oil grades and dependable formulation.</p>
+              </div>
+              <div className="rounded-2xl bg-[#eef8f5] p-5">
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#115c4f]">Consistency</p>
+                <p className="mt-2 text-base leading-7 text-slate-700">Every pack is built to keep the same smooth performance.</p>
+              </div>
+              <div className="rounded-2xl bg-[#eef8f5] p-5">
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#115c4f]">Trust</p>
+                <p className="mt-2 text-base leading-7 text-slate-700">A clear brand identity that customers can recognize easily.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-[#115c4f] p-8 text-white shadow-[0_18px_60px_rgba(0,0,0,0.08)] sm:p-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[#a6ffe9]">Why Fuel Lubricants</p>
+            <h3 className="mt-3 text-3xl font-black sm:text-4xl">Built for performance and clarity</h3>
+            <p className="mt-4 text-lg leading-8 text-white/85">
+              Fuel Lubricants is presented simply so customers can quickly understand the product, the grade, and the value behind the brand.
+            </p>
+
+            <ul className="mt-8 space-y-4 text-base leading-7 text-white/90">
+              <li className="flex gap-3">
+                <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#f4c20d]" />
+                <span>Reliable lubricant products for everyday engine use.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#f4c20d]" />
+                <span>Simple product details that are easy to read and compare.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#f4c20d]" />
+                <span>A premium look that matches the brand and product cards.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-6 pb-16 sm:px-8 lg:px-12">
+        <div className="rounded-3xl bg-white p-8 shadow-[0_18px_60px_rgba(0,0,0,0.08)] sm:p-10">
+          <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[#115c4f]">Fuel Lubricants information</p>
+          <h2 className="mt-3 text-3xl font-black text-[#0c1a14] sm:text-4xl">FUEL LUBRICANTS</h2>
+          <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
+            Fuel Lubricants offers reliable lubricant products designed to support engine performance, smooth operation, and everyday protection.
+          </p>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="rounded-2xl bg-[#eef8f5] p-5">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#115c4f]">Focus</p>
+              <p className="mt-2 text-base leading-7 text-slate-700">Engine oils and lubricant products.</p>
+            </div>
+            <div className="rounded-2xl bg-[#eef8f5] p-5">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#115c4f]">Purpose</p>
+              <p className="mt-2 text-base leading-7 text-slate-700">Help improve protection and performance.</p>
+            </div>
+            <div className="rounded-2xl bg-[#eef8f5] p-5">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#115c4f]">Style</p>
+              <p className="mt-2 text-base leading-7 text-slate-700">Clear, simple, and product-focused branding.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="products" className="mx-auto w-full max-w-7xl px-6 pb-20 sm:px-8 lg:px-12">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[#115c4f]">Products</p>
+            <h2 className="mt-2 text-3xl font-black text-[#0c1a14] sm:text-4xl">Product cards with details</h2>
+          </div>
+          <p className="max-w-xl text-sm leading-6 text-slate-600">
+            A short visual section for your product images, grades, and basic usage information.
+          </p>
+        </div>
+
         <div className="grid gap-6 md:grid-cols-3">
-          {cards.map((card) => (
-            <article key={card.title} className="rounded-4xl border border-white/10 bg-white/5 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.22)] backdrop-blur">
-              <h2 className="text-2xl font-bold text-white">{card.title}</h2>
-              <p className="mt-3 text-base leading-7 text-slate-300">{card.text}</p>
+          {productCards.map((card) => (
+            <article
+              key={card.title}
+              className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_60px_rgba(0,0,0,0.08)] transition-transform hover:-translate-y-1"
+            >
+              <div className="relative aspect-4/3 bg-[#eef2ee] p-4">
+                <Image src={card.image} alt={card.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="rounded-2xl object-contain p-2" />
+              </div>
+              <div className="p-6">
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#115c4f]">Fuel Lubricants</p>
+                <h3 className="mt-2 text-2xl font-black text-[#0c1a14]">{card.title}</h3>
+                <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                  {card.details.map((detail) => (
+                    <li key={detail} className="flex gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f4c20d]" />
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section id="product" className="mx-auto grid w-full max-w-7xl gap-8 px-6 pb-16 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:px-12 lg:pb-24">
-        <div className="rounded-4xl border border-white/10 bg-slate-950/75 p-8 shadow-[0_24px_80px_rgba(0,0,0,0.35)] sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.32em] text-amber-300">Spotlight</p>
-          <h2 className="mt-4 max-w-lg text-4xl font-black tracking-tight text-white sm:text-5xl">
-            A clean landing page with a stronger brand presence.
-          </h2>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">
-            The new file intentionally keeps the layout simple: one hero, one product focus, a set of concise value cards, and a closing contact block.
-          </p>
-        </div>
-
-        <div className="relative overflow-hidden rounded-4xl border border-white/10 bg-white/5 shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.18),rgba(2,6,23,0.88))]" />
-          <div className="relative min-h-105 p-6 sm:p-8">
-            <Image
-              src="/images/WhatsApp%20Image%202026-06-13%20at%2010.47.07%20AM.jpeg"
-              alt="Fuel Lubricants bottle illustration"
-              fill
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-contain object-center p-4 sm:p-8"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="mx-auto w-full max-w-7xl px-6 pb-12 sm:px-8 lg:px-12 lg:pb-16">
-        <div className="rounded-4xl border border-white/10 bg-linear-to-r from-slate-950 to-slate-900 p-8 shadow-[0_24px_80px_rgba(0,0,0,0.35)] sm:p-10">
-          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.32em] text-amber-300">Contact</p>
-              <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
-                Ready for the next version.
-              </h2>
-              <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
-                This is now a clean new base. If you want, I can push it harder toward luxury, industrial, or full race styling next.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3">
-              <a href="mailto:hello@fuel-lubricants.com" className="rounded-full bg-amber-400 px-6 py-3 text-center text-sm font-bold uppercase tracking-[0.2em] text-slate-950 transition-transform hover:-translate-y-0.5">
-                hello@fuel-lubricants.com
-              </a>
-              <p className="text-sm text-slate-400">Industrial District, Fuel Lubricants HQ</p>
-            </div>
-          </div>
         </div>
       </section>
     </main>
